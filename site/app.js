@@ -303,7 +303,7 @@ $("#reset-color").addEventListener("click", () => {
 
 // ---------- 내려받기 목록 ----------
 const REPO = "sanghakbae/Noti-Pet";
-const DL = (v) => `https://github.com/${REPO}/releases/download/v${v}/NotiPet-${v}.dmg`;
+const DL = (v) => `https://dl.sanghak.kr/Noti-Pet/v${v}/NotiPet-${v}.dmg`;
 // GitHub에 연결되지 않을 때 보여 줄 목록
 const FALLBACK = [
   { v: "2.4.3", date: "2026-10-01", url: DL("2.4.3"), size: 1751425 },
@@ -368,7 +368,7 @@ async function loadReleases() {
         const dmg = r.assets.find((a) => a.name.endsWith(".dmg"));
         if (!dmg) return null;
         const v = r.tag_name.replace(/^v/, "");
-        return { v, date: r.published_at.slice(0, 10), url: dmg.browser_download_url, size: dmg.size, what: EN ? null : whatFrom(r.body, v) };
+        return { v, date: r.published_at.slice(0, 10), url: `https://dl.sanghak.kr/Noti-Pet/${r.tag_name}/${dmg.name}`, size: dmg.size, what: EN ? null : whatFrom(r.body, v) };
       })
       .filter(Boolean);
     return list.length ? list : FALLBACK;
