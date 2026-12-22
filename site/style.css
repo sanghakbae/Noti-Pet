@@ -113,7 +113,7 @@ main { width: 100%; padding: 0 var(--gutter); }
 
 .pet-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .pet {
-  position: absolute; left: 0; bottom: 58px; width: var(--pet); height: var(--pet);
+  position: absolute; left: 0; bottom: var(--pet-bottom, 60px); width: var(--pet); height: var(--pet);
   padding: 0; border: 0; background-color: transparent; cursor: pointer; pointer-events: auto;
   background-repeat: no-repeat; background-size: calc(var(--pet) * 31) var(--pet);
   filter: drop-shadow(0 6px 6px rgba(30, 50, 110, .18));
@@ -412,7 +412,7 @@ html[lang=en] .hero h1 { font-size: clamp(16px, 1.95vw, 34px); }
 .lead { margin: 10px 0 18px; font-size: clamp(12px, 1.1vw, 16px); }
 .chips li { font-size: 12px; border-color: #f3dbe7; }
 .chips li.paid { color: #b0457a; background: #ffe8f2; border-color: #f7c6dc; }
-.stage { height: clamp(260px, 25vw, 420px); background: radial-gradient(120% 90% at 85% 0%, #ffe2ef 0, transparent 55%), radial-gradient(90% 80% at 0% 100%, #dcf6ee 0, transparent 60%), linear-gradient(160deg, #ffe9f4, #ece4ff); box-shadow: 0 8px 26px rgba(240, 87, 154, .14); }
+.stage { height: clamp(260px, 25vw, 420px); --pet-bottom: 54px; background: radial-gradient(120% 90% at 85% 0%, #ffe2ef 0, transparent 55%), radial-gradient(90% 80% at 0% 100%, #dcf6ee 0, transparent 60%), linear-gradient(160deg, #ffe9f4, #ece4ff); box-shadow: 0 8px 26px rgba(240, 87, 154, .14); }
 .win-a { top: 44px; height: 108px; } .win-b { top: 70px; height: 86px; }
 .dock span { width: 28px; height: 28px; }
 .bubble { min-width: 170px; padding: 8px 10px 10px; }
@@ -473,11 +473,11 @@ html[lang=en] .hero h1 { font-size: clamp(16px, 1.95vw, 34px); }
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; }
-  .stage { height: clamp(260px, 52vw, 380px); }
+  .stage { height: clamp(260px, 52vw, 380px); --pet-bottom: 54px; }
   .hero h1 { font-size: clamp(19px, 5.2vw, 36px); }
 }
 @media (max-width: 640px) {
-  .stage { height: 290px; --pet-base: 76px; }
+  .stage { height: 290px; --pet-base: 76px; --pet-bottom: 54px; }
   .pet-grid .pet-card { flex-basis: calc((100% - 20px) / 3); }
   .pet-card .sprite { width: 72px; height: 72px; background-size: calc(72px * 31) 72px; }
   .section-title::before, .section-title::after { margin: 0 .35em; }
